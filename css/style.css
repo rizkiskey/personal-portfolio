@@ -257,7 +257,7 @@ p + p {
 }
 
 /* ==========================================================================
-   6. Sections (basic spacing and colors only, layout comes in the next step)
+   6. Sections (basic spacing and colors)
    ========================================================================== */
 .section {
   padding: var(--space-xl) var(--space-md);
