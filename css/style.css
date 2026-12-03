@@ -456,3 +456,133 @@ p + p {
 .contact-form .btn {
   align-self: flex-start;
 }
+
+/* ==========================================================================
+   8. Responsive design (mobile-first)
+   Base rules below target small screens. Larger screens are enhanced
+   with min-width media queries.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fluid typography and spacing (overrides the tokens from section 1)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Font sizes scale smoothly between a minimum and a maximum */
+  --fs-h1: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+
+  /* Smaller vertical spacing on phones */
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+}
+
+/* Header can wrap onto two lines on phones, so leave more room for anchors */
+html {
+  scroll-padding-top: 8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens (base styles)
+   -------------------------------------------------------------------------- */
+
+/* Header: logo on top, navigation centered below it */
+.site-header {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.nav-list {
+  justify-content: center;
+  gap: 0 var(--space-sm);
+}
+
+/* Larger tap targets for touch screens (about 44px high) */
+.nav-list a {
+  display: inline-block;
+  padding: 0.65rem 0.25rem;
+}
+
+.hero {
+  min-height: 60vh;
+}
+
+/* About: center the photo and cap its size */
+.about-content {
+  justify-content: center;
+}
+
+.about-photo {
+  flex-basis: 12rem;
+}
+
+/* Prevent long emails and URLs from causing horizontal scrolling */
+.contact-info a {
+  overflow-wrap: anywhere;
+}
+
+/* Full-width submit button is easier to tap */
+.contact-form .btn {
+  align-self: stretch;
+}
+
+/* Projects: tap-friendly links */
+.project-links a {
+  padding: 0.5rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet and up (48em = 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 48em) {
+  :root {
+    --space-lg: 3rem;
+    --space-xl: 5rem;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  /* Header: logo on the left, navigation on the right */
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .nav-list {
+    gap: 0 var(--space-md);
+  }
+
+  .hero {
+    min-height: 70vh;
+  }
+
+  .about-content {
+    justify-content: flex-start;
+  }
+
+  .about-photo {
+    flex-basis: 16rem;
+  }
+
+  /* Submit button goes back to its natural width */
+  .contact-form .btn {
+    align-self: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop and up (64em = 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 64em) {
+  /* Always three equal columns for the three skill categories */
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-photo {
+    flex-basis: 18rem;
+  }
+}
