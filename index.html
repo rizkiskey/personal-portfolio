@@ -122,15 +122,132 @@
       </section>
 
       <!-- Projects section -->
+      <!-- Projects section -->
       <section
         id="projects"
         class="section projects"
         aria-labelledby="projects-title"
       >
         <h2 id="projects-title">Projects</h2>
-        <!-- Project cards will be added later -->
+        <p class="section-intro">
+          A selection of projects I have built while learning and practicing.
+        </p>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <img
+              src="images/project-1.jpg"
+              alt="Screenshot of the Task Manager project"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <div class="project-body">
+              <h3>Task Manager</h3>
+              <p>
+                A simple to-do app where users can add, complete, and delete
+                tasks. Data is saved in the browser.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://example.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/USERNAME/task-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Source Code</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <img
+              src="images/project-2.jpg"
+              alt="Screenshot of the Weather App project"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <div class="project-body">
+              <h3>Weather App</h3>
+              <p>
+                A weather dashboard that shows current conditions and a short
+                forecast for any city using a public API.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>REST API</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://example.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/USERNAME/weather-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Source Code</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <img
+              src="images/project-3.jpg"
+              alt="Screenshot of the Landing Page project"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <div class="project-body">
+              <h3>Landing Page</h3>
+              <p>
+                A responsive marketing landing page built with Flexbox and Grid,
+                focused on clean layout and accessibility.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://example.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/USERNAME/landing-page"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Source Code</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
+      <!-- Contact section -->
       <!-- Contact section -->
       <section
         id="contact"
@@ -138,7 +255,78 @@
         aria-labelledby="contact-title"
       >
         <h2 id="contact-title">Contact</h2>
-        <!-- Contact form and links will be added later -->
+        <p class="section-intro">
+          Have a project in mind or just want to say hi? Send me a message.
+        </p>
+
+        <div class="contact-layout">
+          <!-- Contact details -->
+          <address class="contact-info">
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:you@example.com">you@example.com</a>
+            </p>
+            <p>
+              <strong>GitHub:</strong>
+              <a
+                href="https://github.com/USERNAME"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/USERNAME</a
+              >
+            </p>
+            <p>
+              <strong>LinkedIn:</strong>
+              <a
+                href="https://www.linkedin.com/in/USERNAME"
+                target="_blank"
+                rel="noopener noreferrer"
+                >linkedin.com/in/USERNAME</a
+              >
+            </p>
+          </address>
+
+          <!-- Contact form -->
+          <form
+            class="contact-form"
+            action="https://formspree.io/f/xyejgglk"
+            method="POST"
+          >
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
       </section>
     </main>
 
