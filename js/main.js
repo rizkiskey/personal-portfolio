@@ -97,4 +97,20 @@
       observer.observe(section);
     });
   }
+
+  // The last section can be too short to reach the observer band,
+  // so mark it active when the page is scrolled to the very bottom
+  window.addEventListener(
+    "scroll",
+    function () {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+
+      if (atBottom && sections.length > 0) {
+        setActiveLink(sections[sections.length - 1].id);
+      }
+    },
+    { passive: true },
+  );
 })();
