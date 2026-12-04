@@ -5,23 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal portfolio of Your Name, a web developer."
+      content="Portfolio of Mochamad Rizki, a full-stack developer with 2+ years of experience who builds web apps faster with AI."
     />
-    <title>Your Name | Personal Portfolio</title>
+    <title>Mochamad Rizki | Full-Stack Developer</title>
 
     <!-- Inline emoji favicon (no extra file needed) -->
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👋</text></svg>"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>"
     />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#fff8e7" />
 
-    <!-- Mark the page as JS-enabled so CSS can safely hide the mobile menu -->
+    <!--
+    Runs before the stylesheet to avoid a flash of the wrong theme:
+    1. marks the page as JS-enabled (the mobile menu and theme toggle need JS)
+    2. applies the saved theme, or falls back to the system preference
+  -->
     <script>
       document.documentElement.classList.add("js");
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (error) {
+          // Storage can be blocked, so fall back to the system preference
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
     </script>
 
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Deferred scripts run in this order, so the data loads before the renderer -->
+    <script src="js/theme.js" defer></script>
+    <script src="js/projects-data.js" defer></script>
+    <script src="js/projects.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -30,7 +55,7 @@
 
     <!-- Site header with primary navigation -->
     <header class="site-header">
-      <a class="logo" href="#home">Your Name</a>
+      <a class="logo" href="#home">Rizki<span aria-hidden="true">.</span></a>
 
       <!-- Menu button, visible on small screens only -->
       <button
@@ -47,19 +72,62 @@
         <ul class="nav-list">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <!-- Dark mode switch, visible only when JavaScript is available -->
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <span
+          class="theme-toggle-icon theme-toggle-icon-moon"
+          aria-hidden="true"
+          >🌙</span
+        >
+        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true"
+          >☀️</span
+        >
+        <span class="visually-hidden">Dark mode</span>
+      </button>
     </header>
 
     <main id="main">
       <!-- Hero / introduction -->
-      <section id="home" class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Hi, I'm Your Name</h1>
-        <p class="hero-subtitle">Web Developer</p>
-        <a class="btn" href="#projects">View My Work</a>
+      <section id="home" class="section hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="sticker">Full-Stack &times; AI</p>
+            <h1 id="hero-title">Hi, I'm <span class="marker">Rizki</span></h1>
+            <p class="hero-subtitle">
+              Full-stack developer who builds with AI and still reads every
+              line.
+            </p>
+            <p class="hero-description">
+              2+ years of shipping real web applications, now moving faster by
+              pairing solid engineering fundamentals with AI tools.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#projects">View My Work</a>
+              <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            </div>
+          </div>
+
+          <!-- Decorative code card that doubles as a quick profile summary -->
+          <div class="code-card">
+            <div class="code-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <pre tabindex="0"><code><span class="k">const</span> rizki = {
+  <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
+  <span class="p">experience</span>: <span class="s">"2+ years"</span>,
+  <span class="p">stack</span>: <span class="s">"React, Node, Laravel"</span>,
+  <span class="p">superpower</span>: <span class="s">"AI pair programming"</span>,
+  <span class="p">reviewsEveryLine</span>: <span class="k">true</span>,
+};</code></pre>
+          </div>
+        </div>
       </section>
 
       <!-- About section -->
@@ -71,30 +139,171 @@
           <figure class="about-photo">
             <img
               src="images/profile.jpg"
-              alt="Portrait of Your Name"
+              alt="Portrait of Mochamad Rizki"
               width="400"
               height="400"
               loading="lazy"
             />
           </figure>
 
-          <!-- Bio text -->
+          <!-- Bio text and quick facts -->
           <div class="about-text">
             <p>
-              Hello! I'm Your Name, a web developer who enjoys turning ideas
-              into clean, responsive, and accessible websites.
+              I'm Mochamad Rizki, but everyone calls me Rizki. I'm a full-stack
+              developer with 2+ years of hands-on experience building web
+              applications, from internal back-office systems to backend
+              services.
             </p>
             <p>
-              I started learning web development to build things people can
-              actually use. Today I focus on writing semantic HTML, maintainable
-              CSS, and simple JavaScript, and I'm always learning something new.
+              Today I work as an AI-powered full-stack developer. I use AI as my
+              pair programmer to prototype faster, debug smarter, and write
+              cleaner code, while I stay responsible for the architecture, the
+              review, and the testing of everything I ship.
             </p>
             <p>
-              Outside of coding, I like exploring new tools, reading about
-              design, and working on small side projects.
+              I learn by building. Along the way I have earned seven
+              certifications in web and software development, including two from
+              BNSP, Indonesia's national professional certification agency.
             </p>
+
+            <dl class="about-stats">
+              <div class="stat">
+                <dt>Years of experience</dt>
+                <dd>2+</dd>
+              </div>
+              <div class="stat">
+                <dt>Companies</dt>
+                <dd>3</dd>
+              </div>
+              <div class="stat">
+                <dt>Certifications</dt>
+                <dd>7</dd>
+              </div>
+            </dl>
           </div>
         </div>
+      </section>
+
+      <!-- Experience and certifications section -->
+      <section
+        id="experience"
+        class="section experience"
+        aria-labelledby="experience-title"
+      >
+        <h2 id="experience-title">Experience</h2>
+        <p class="section-intro">Where I have worked, newest first.</p>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <h3>Web Developer (OJT)</h3>
+              <p class="timeline-company">PT. Geo Mandiri Kreasi (GMK)</p>
+              <p class="timeline-date">
+                <time datetime="2025-10">Oct 2025</time> &ndash;
+                <time datetime="2025-11">Nov 2025</time>
+              </p>
+              <p>
+                Applied my full-stack skills to real project work during an
+                on-the-job training program and learned how a professional team
+                ships software.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <h3>IT Back Office Developer (Full-Stack)</h3>
+              <p class="timeline-company">
+                PT. Nusantara Sejahtera Raya (Cinema XXI)
+              </p>
+              <p class="timeline-date">
+                <time datetime="2022-05">May 2022</time> &ndash;
+                <time datetime="2023-12">Dec 2023</time>
+              </p>
+              <p>
+                Built and maintained internal back-office web applications as a
+                full-stack developer, supporting day-to-day business operations.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <h3>Backend Developer (Intern)</h3>
+              <p class="timeline-company">
+                PT. Privy Identitas Digital (Privy ID)
+              </p>
+              <p class="timeline-date">
+                <time datetime="2022-03">Mar 2022</time> &ndash;
+                <time datetime="2022-04">Apr 2022</time>
+              </p>
+              <p>
+                Worked on backend development at a digital identity company and
+                got my first taste of production-grade engineering practices.
+              </p>
+            </article>
+          </li>
+        </ol>
+
+        <h3 class="subsection-title">Certifications</h3>
+
+        <ul class="cert-grid">
+          <li class="cert-item">
+            <span class="cert-name">Software Development</span>
+            <span class="cert-issuer">BNSP</span>
+            <span class="cert-date">
+              Valid <time datetime="2025-11">Nov 2025</time> &ndash;
+              <time datetime="2028-11">Nov 2028</time>
+            </span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-name"
+              >Web Development with Node.js and React</span
+            >
+            <span class="cert-issuer">BBPVP Bekasi</span>
+            <span class="cert-date"
+              ><time datetime="2025-09">Sep 2025</time></span
+            >
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Junior Web Programmer</span>
+            <span class="cert-issuer">BNSP</span>
+            <span class="cert-date">
+              Valid <time datetime="2025-04">Apr 2025</time> &ndash;
+              <time datetime="2028-06">Jun 2028</time>
+            </span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Web Programming</span>
+            <span class="cert-issuer">PPKD Jakarta Pusat</span>
+            <span class="cert-date"
+              ><time datetime="2025-02">Feb 2025</time></span
+            >
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Full-Stack Web</span>
+            <span class="cert-issuer">Binar Academy</span>
+            <span class="cert-date"
+              ><time datetime="2022-02">Feb 2022</time></span
+            >
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Laravel Web Development</span>
+            <span class="cert-issuer">Sanbercode</span>
+            <span class="cert-date"
+              ><time datetime="2021-03">Mar 2021</time></span
+            >
+          </li>
+          <li class="cert-item">
+            <span class="cert-name"
+              >Fullstack JavaScript Immersive Program</span
+            >
+            <span class="cert-issuer">Hacktiv8 Indonesia</span>
+            <span class="cert-date"
+              ><time datetime="2021-01">Jan 2021</time></span
+            >
+          </li>
+        </ul>
       </section>
 
       <!-- Skills section -->
@@ -105,7 +314,7 @@
       >
         <h2 id="skills-title">Skills</h2>
         <p class="section-intro">
-          Here are the technologies and tools I work with.
+          The stack I use to ship, and the AI workflow that speeds it up.
         </p>
 
         <div class="skills-grid">
@@ -113,38 +322,51 @@
           <article class="skill-card">
             <h3>Frontend</h3>
             <ul class="skill-list">
-              <li>HTML5</li>
-              <li>CSS3 (Flexbox &amp; Grid)</li>
+              <li>HTML5 &amp; CSS3 (Flexbox, Grid)</li>
               <li>JavaScript (ES6+)</li>
-              <li>Responsive Design</li>
+              <li>TypeScript</li>
+              <li>React &amp; Next.js</li>
+              <li>Tailwind CSS</li>
             </ul>
           </article>
 
-          <!-- Tools -->
+          <!-- Backend skills -->
           <article class="skill-card">
-            <h3>Tools</h3>
+            <h3>Backend</h3>
             <ul class="skill-list">
-              <li>Git &amp; GitHub</li>
-              <li>VS Code</li>
-              <li>Chrome DevTools</li>
-              <li>Figma (basics)</li>
+              <li>Node.js &amp; Express</li>
+              <li>Laravel (PHP)</li>
+              <li>REST API design</li>
+              <li>Authentication (JWT, roles)</li>
             </ul>
           </article>
 
-          <!-- Soft skills -->
+          <!-- Data and tooling -->
           <article class="skill-card">
-            <h3>Soft Skills</h3>
+            <h3>Data &amp; DevOps</h3>
             <ul class="skill-list">
-              <li>Problem solving</li>
-              <li>Communication</li>
-              <li>Time management</li>
-              <li>Continuous learning</li>
+              <li>MySQL &amp; PostgreSQL</li>
+              <li>Docker (basics)</li>
+              <li>Git, GitHub &amp; CI/CD basics</li>
+              <li>Postman (API testing)</li>
+            </ul>
+          </article>
+
+          <!-- AI workflow -->
+          <article class="skill-card">
+            <h3>AI-Powered Workflow</h3>
+            <ul class="skill-list">
+              <li>AI pair programming (e.g. Claude, Copilot, Cursor)</li>
+              <li>Prompt engineering for code</li>
+              <li>AI-assisted debugging &amp; code review</li>
+              <li>Rapid prototyping with LLM APIs</li>
+              <li>Reviewing and testing AI output</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- Projects section -->
+      <!-- Projects section: cards are rendered by js/projects.js from js/projects-data.js -->
       <section
         id="projects"
         class="section projects"
@@ -152,121 +374,94 @@
       >
         <h2 id="projects-title">Projects</h2>
         <p class="section-intro">
-          A selection of projects I have built while learning and practicing.
+          Things I have built while learning and practicing, grouped by
+          category.
         </p>
 
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <img
-              src="images/project-1.jpg"
-              alt="Screenshot of the Task Manager project"
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <div class="project-body">
-              <h3>Task Manager</h3>
-              <p>
-                A simple to-do app where users can add, complete, and delete
-                tasks. Data is saved in the browser.
-              </p>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-              <div class="project-links">
-                <a
-                  href="https://example.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live Demo</a
-                >
-                <a
-                  href="https://github.com/USERNAME/task-manager"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Source Code</a
-                >
-              </div>
-            </div>
-          </article>
+        <!-- Category tabs (hidden until JavaScript is available).
+           To change the default category, move aria-selected="true" and
+           tabindex="0" to another tab (and update aria-labelledby below). -->
+        <div
+          class="project-tabs"
+          role="tablist"
+          aria-label="Project categories"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-frontend"
+            class="project-tab"
+            data-category="frontend"
+            data-label="Frontend"
+            aria-selected="false"
+            aria-controls="project-panel"
+            tabindex="-1"
+          >
+            Frontend <span class="tab-count"></span>
+          </button>
 
-          <!-- Project 2 -->
-          <article class="project-card">
-            <img
-              src="images/project-2.jpg"
-              alt="Screenshot of the Weather App project"
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <div class="project-body">
-              <h3>Weather App</h3>
-              <p>
-                A weather dashboard that shows current conditions and a short
-                forecast for any city using a public API.
-              </p>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>REST API</li>
-              </ul>
-              <div class="project-links">
-                <a
-                  href="https://example.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live Demo</a
-                >
-                <a
-                  href="https://github.com/USERNAME/weather-app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Source Code</a
-                >
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            role="tab"
+            id="tab-backend"
+            class="project-tab"
+            data-category="backend"
+            data-label="Backend"
+            aria-selected="false"
+            aria-controls="project-panel"
+            tabindex="-1"
+          >
+            Backend <span class="tab-count"></span>
+          </button>
 
-          <!-- Project 3 -->
-          <article class="project-card">
-            <img
-              src="images/project-3.jpg"
-              alt="Screenshot of the Landing Page project"
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <div class="project-body">
-              <h3>Landing Page</h3>
-              <p>
-                A responsive marketing landing page built with Flexbox and Grid,
-                focused on clean layout and accessibility.
-              </p>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li>HTML</li>
-                <li>CSS</li>
-              </ul>
-              <div class="project-links">
-                <a
-                  href="https://example.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live Demo</a
-                >
-                <a
-                  href="https://github.com/USERNAME/landing-page"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Source Code</a
-                >
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            role="tab"
+            id="tab-fullstack"
+            class="project-tab"
+            data-category="fullstack"
+            data-label="Full Stack"
+            aria-selected="true"
+            aria-controls="project-panel"
+            tabindex="0"
+          >
+            Full Stack <span class="tab-count"></span>
+          </button>
         </div>
+
+        <!-- Cards of the active category and page. data-page-size sets how many
+           projects appear per page. -->
+        <div
+          id="project-panel"
+          class="project-panel"
+          role="tabpanel"
+          aria-labelledby="tab-fullstack"
+          data-page-size="3"
+        >
+          <ul id="project-list" class="projects-grid"></ul>
+        </div>
+
+        <!-- Announced to screen readers whenever the list changes -->
+        <p id="project-status" class="project-status" aria-live="polite"></p>
+
+        <nav
+          id="project-pagination"
+          class="pagination"
+          aria-label="Projects pagination"
+          hidden
+        ></nav>
+
+        <noscript>
+          <p>
+            Please enable JavaScript to browse my projects, or visit my
+            <a
+              href="https://github.com/USERNAME"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub profile</a
+            >.
+          </p>
+        </noscript>
       </section>
 
       <!-- Contact section -->
@@ -277,7 +472,7 @@
       >
         <h2 id="contact-title">Contact</h2>
         <p class="section-intro">
-          Have a project in mind or just want to say hi? Send me a message.
+          Have a project, a role, or an idea? Send me a message and let's talk.
         </p>
 
         <div class="contact-layout">
@@ -353,7 +548,10 @@
 
     <!-- Site footer -->
     <footer class="site-footer">
-      <p>&copy; 2026 Your Name. All rights reserved.</p>
+      <p>
+        &copy; 2026 Mochamad Rizki. Built with semantic HTML, Flexbox, Grid, and
+        a little help from AI.
+      </p>
     </footer>
   </body>
 </html>
