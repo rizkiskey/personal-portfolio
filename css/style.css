@@ -1,40 +1,96 @@
 /* ==========================================================================
    1. Design tokens (CSS variables)
+   Theme: neo-brutalism (thick borders, hard shadows, bold flat colors)
+   Light values live in :root, dark values override them in section 2.
    ========================================================================== */
 :root {
-  /* Colors */
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-text: #1f2937;
-  --color-text-muted: #4b5563;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f3f4f6;
-  --color-border: #e5e7eb;
+  color-scheme: light;
+
+  /* Theme-aware colors (these flip in dark mode) */
+  --color-ink: #111111; /* text, borders, shadows */
+  --color-text-muted: #404040;
+  --color-bg: #fff8e7; /* page background */
+  --color-surface: #ffffff; /* cards */
+  --marker-color: #ffd60a; /* highlighter behind the name */
+  --dot-color: rgba(17, 17, 17, 0.18);
+
+  /* Section backgrounds */
+  --section-hero: #fff8e7;
+  --section-about: #ffffff;
+  --section-experience: #d0bfff;
+  --section-skills: #ffd60a;
+  --section-projects: #fff8e7;
+  --section-contact: #ff8fab;
+
+  /* Accent colors (the same in both themes) */
+  --color-yellow: #ffd60a;
+  --color-pink: #ff8fab;
+  --color-blue: #74c0fc;
+  --color-green: #b2f2bb;
+  --color-lilac: #d0bfff;
+  /* Text that sits on top of accent colors must always stay dark */
+  --color-on-accent: #111111;
+
+  /* Code card and footer stay dark in both themes */
+  --color-code-bg: #111111;
+  --color-code-text: #fff8e7;
 
   /* Typography */
   --font-sans:
     system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
   --fs-h3: 1.25rem;
-  --fs-h2: 2rem;
-  --fs-h1: 2.5rem;
+  /* Heading sizes scale smoothly between a minimum and a maximum */
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-h1: clamp(2.25rem, 1.3rem + 4.5vw, 4rem);
 
-  /* Spacing scale */
+  /* Spacing scale (vertical section spacing grows on larger screens) */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
-  --space-lg: 3rem;
-  --space-xl: 5rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
 
-  /* Misc */
-  --radius: 0.5rem;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --transition: 0.2s ease;
+  /* Borders, shadows, misc */
+  --border: 3px solid var(--color-ink);
+  --radius: 0.75rem;
+  --shadow: 6px 6px 0 var(--color-ink);
+  --shadow-sm: 3px 3px 0 var(--color-ink);
+  --transition: 0.15s ease;
+  --container: 70rem;
 }
 
 /* ==========================================================================
-   2. Reset & base
+   2. Dark theme
+   The data-theme attribute is set on <html> by the inline script in <head>
+   and by js/theme.js.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-ink: #f5efe0;
+  --color-text-muted: #c4bdac;
+  --color-bg: #14120e;
+  --color-surface: #1f1b16;
+  --marker-color: #6b5500;
+  --dot-color: rgba(245, 239, 224, 0.12);
+
+  --section-hero: #14120e;
+  --section-about: #1b1814;
+  --section-experience: #272040;
+  --section-skills: #3a3106;
+  --section-projects: #14120e;
+  --section-contact: #40202f;
+
+  --color-code-bg: #0d0d0d;
+}
+
+/* ==========================================================================
+   3. Reset & base
    ========================================================================== */
 *,
 *::before,
@@ -48,15 +104,15 @@
 
 html {
   scroll-behavior: smooth;
-  /* Offset anchor jumps so headings are not hidden under the header */
-  scroll-padding-top: 5rem;
+  /* Offset anchor jumps so headings are not hidden under the sticky header */
+  scroll-padding-top: 6rem;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: 1.6;
-  color: var(--color-text);
+  color: var(--color-ink);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
@@ -67,24 +123,29 @@ img {
   height: auto;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
 
 a {
-  color: var(--color-primary-dark);
-  text-decoration: none;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--color-bg);
+  background-color: var(--color-ink);
 }
 
 /* Visible focus ring for keyboard users */
 :focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 /* Respect users who prefer reduced motion */
@@ -99,13 +160,14 @@ a:hover {
 }
 
 /* ==========================================================================
-   3. Typography
+   4. Typography
    ========================================================================== */
 h1,
 h2,
 h3 {
-  line-height: 1.2;
-  font-weight: 700;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 h1 {
@@ -117,9 +179,35 @@ h2 {
   margin-bottom: var(--space-sm);
 }
 
+/* Decorative bar under every section title */
+h2::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  background-color: var(--color-ink);
+}
+
 h3 {
   font-size: var(--fs-h3);
   margin-bottom: var(--space-xs);
+}
+
+/* Section numbers (01 /, 02 / ...) generated with a CSS counter */
+main {
+  counter-reset: section;
+}
+
+.section h2::before {
+  counter-increment: section;
+  content: "0" counter(section) " /";
+  content: "0" counter(section) " /" / "";
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
 }
 
 p + p {
@@ -132,15 +220,16 @@ p + p {
 }
 
 /* ==========================================================================
-   4. Accessibility helpers
+   5. Accessibility helpers
    ========================================================================== */
 .skip-link {
   position: absolute;
   top: -100%;
   left: var(--space-sm);
   padding: var(--space-xs) var(--space-sm);
-  background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-accent);
+  background: var(--color-yellow);
+  border: var(--border);
   border-radius: var(--radius);
   z-index: 100;
 }
@@ -149,447 +238,6 @@ p + p {
 .skip-link:focus {
   top: var(--space-xs);
 }
-
-/* ==========================================================================
-   5. Components
-   ========================================================================== */
-
-/* Button */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  background-color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background-color var(--transition);
-}
-
-.btn:hover {
-  background-color: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  text-decoration: none;
-}
-
-/* Card (shared by skills and projects) */
-.skill-card,
-.project-card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.skill-card {
-  padding: var(--space-md);
-}
-
-.skill-list li {
-  padding: 0.25rem 0;
-}
-
-/* Project card */
-.project-card {
-  overflow: hidden;
-}
-
-.project-card img {
-  width: 100%;
-  background-color: var(--color-bg-alt);
-}
-
-.project-body {
-  padding: var(--space-md);
-}
-
-.project-links a {
-  font-weight: 600;
-}
-
-/* Tags */
-.tag-list li {
-  font-size: 0.875rem;
-  padding: 0.125rem 0.75rem;
-  color: var(--color-primary-dark);
-  background-color: #dbeafe;
-  border-radius: 999px;
-}
-
-/* About photo */
-.about-photo img {
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-/* Contact info */
-.contact-info {
-  font-style: normal;
-}
-
-/* Form */
-.form-group label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 0.75rem;
-  font: inherit;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-.form-group textarea {
-  resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--color-primary);
-}
-
-/* ==========================================================================
-   6. Sections (basic spacing and colors)
-   ========================================================================== */
-.section {
-  padding: var(--space-xl) var(--space-md);
-}
-
-/* Alternate background for visual rhythm */
-.skills,
-.contact {
-  background-color: var(--color-bg-alt);
-}
-
-.hero {
-  padding: var(--space-xl) var(--space-md);
-  text-align: center;
-  background-color: var(--color-bg-alt);
-}
-
-.hero-subtitle {
-  margin: var(--space-sm) 0 var(--space-md);
-  font-size: var(--fs-lg);
-  color: var(--color-text-muted);
-}
-
-/* Header and footer */
-.site-header {
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.logo {
-  font-weight: 700;
-  font-size: var(--fs-lg);
-  color: var(--color-text);
-}
-
-.main-nav a {
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-.main-nav a:hover {
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-.site-footer {
-  padding: var(--space-md);
-  text-align: center;
-  color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
-}
-
-/* ==========================================================================
-   7. Layout (Flexbox and Grid)
-   ========================================================================== */
-
-/* Max content width, reused by the header and all sections */
-:root {
-  --container: 70rem;
-}
-
-/* Center section content and limit its width */
-.section > * {
-  max-width: var(--container);
-  margin-inline: auto;
-}
-
-/* --------------------------------------------------------------------------
-   Header and navigation (Flexbox)
-   -------------------------------------------------------------------------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-xs) var(--space-md);
-  /* Keep header content aligned with the centered sections below */
-  padding: var(--space-sm)
-    max(var(--space-md), calc((100% - var(--container)) / 2));
-}
-
-.nav-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
-}
-
-/* --------------------------------------------------------------------------
-   Hero (Flexbox, centered column)
-   -------------------------------------------------------------------------- */
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 70vh;
-}
-
-/* --------------------------------------------------------------------------
-   About (Flexbox, photo + text)
-   -------------------------------------------------------------------------- */
-.about-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
-}
-
-/* Photo keeps a comfortable size, text takes the remaining space */
-.about-photo {
-  flex: 0 1 16rem;
-}
-
-.about-text {
-  flex: 1 1 20rem;
-}
-
-/* --------------------------------------------------------------------------
-   Skills (Grid)
-   -------------------------------------------------------------------------- */
-.skills-grid {
-  display: grid;
-  /* As many columns as fit, each at least 15rem wide */
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: var(--space-md);
-}
-
-/* --------------------------------------------------------------------------
-   Projects (Grid + Flexbox inside cards)
-   -------------------------------------------------------------------------- */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: var(--space-md);
-}
-
-/* Cards stretch to equal height, links stay pinned to the bottom */
-.project-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-card img {
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.project-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  margin-top: auto;
-  padding-top: var(--space-sm);
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin: var(--space-sm) 0;
-}
-
-/* --------------------------------------------------------------------------
-   Contact (Flexbox, info + form)
-   -------------------------------------------------------------------------- */
-.contact-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-lg);
-}
-
-.contact-info {
-  flex: 1 1 16rem;
-}
-
-.contact-info p + p {
-  margin-top: var(--space-xs);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  flex: 2 1 20rem;
-}
-
-.contact-form .btn {
-  align-self: flex-start;
-}
-
-/* ==========================================================================
-   8. Responsive design (mobile-first)
-   Base rules below target small screens. Larger screens are enhanced
-   with min-width media queries.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   Fluid typography and spacing (overrides the tokens from section 1)
-   -------------------------------------------------------------------------- */
-:root {
-  /* Font sizes scale smoothly between a minimum and a maximum */
-  --fs-h1: clamp(2rem, 1.2rem + 4vw, 3.5rem);
-  --fs-h2: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
-
-  /* Smaller vertical spacing on phones */
-  --space-lg: 2rem;
-  --space-xl: 3rem;
-}
-
-/* Header can wrap onto two lines on phones, so leave more room for anchors */
-html {
-  scroll-padding-top: 8rem;
-}
-
-/* --------------------------------------------------------------------------
-   Small screens (base styles)
-   -------------------------------------------------------------------------- */
-
-/* Header: logo on top, navigation centered below it */
-.site-header {
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
-
-.nav-list {
-  justify-content: center;
-  gap: 0 var(--space-sm);
-}
-
-/* Larger tap targets for touch screens (about 44px high) */
-.nav-list a {
-  display: inline-block;
-  padding: 0.65rem 0.25rem;
-}
-
-.hero {
-  min-height: 60vh;
-}
-
-/* About: center the photo and cap its size */
-.about-content {
-  justify-content: center;
-}
-
-.about-photo {
-  flex-basis: 12rem;
-}
-
-/* Prevent long emails and URLs from causing horizontal scrolling */
-.contact-info a {
-  overflow-wrap: anywhere;
-}
-
-/* Full-width submit button is easier to tap */
-.contact-form .btn {
-  align-self: stretch;
-}
-
-/* Projects: tap-friendly links */
-.project-links a {
-  padding: 0.5rem 0;
-}
-
-/* --------------------------------------------------------------------------
-   Tablet and up (48em = 768px)
-   -------------------------------------------------------------------------- */
-@media (min-width: 48em) {
-  :root {
-    --space-lg: 3rem;
-    --space-xl: 5rem;
-  }
-
-  html {
-    scroll-padding-top: 5rem;
-  }
-
-  /* Header: logo on the left, navigation on the right */
-  .site-header {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-
-  .nav-list {
-    gap: 0 var(--space-md);
-  }
-
-  .hero {
-    min-height: 70vh;
-  }
-
-  .about-content {
-    justify-content: flex-start;
-  }
-
-  .about-photo {
-    flex-basis: 16rem;
-  }
-
-  /* Submit button goes back to its natural width */
-  .contact-form .btn {
-    align-self: flex-start;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Desktop and up (64em = 1024px)
-   -------------------------------------------------------------------------- */
-@media (min-width: 64em) {
-  /* Always three equal columns for the three skill categories */
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .about-photo {
-    flex-basis: 18rem;
-  }
-}
-
-/* ==========================================================================
-   9. Navigation behavior (mobile menu and active link)
-   ========================================================================== */
 
 /* Hide text visually but keep it available to screen readers */
 .visually-hidden {
@@ -604,21 +252,757 @@ html {
   border: 0;
 }
 
-/* The menu button is hidden unless JavaScript is available */
+/* ==========================================================================
+   6. Components
+   ========================================================================== */
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background-color: var(--color-yellow);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.btn:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-pink);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.btn-secondary:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-blue);
+}
+
+/* Cards (shared by every boxed component) */
+.skill-card,
+.project-card,
+.timeline-card,
+.cert-item,
+.stat,
+.contact-info,
+.contact-form {
+  background-color: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.skill-card,
+.timeline-card,
+.contact-info,
+.contact-form {
+  padding: var(--space-md);
+}
+
+/* Skill cards */
+.skill-card h3 {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  padding: 0.15rem 0.75rem;
+  color: var(--color-on-accent);
+  background-color: var(--color-blue);
+  border: var(--border);
+  border-radius: 999px;
+}
+
+.skill-card:nth-child(2) h3 {
+  background-color: var(--color-green);
+}
+
+.skill-card:nth-child(3) h3 {
+  background-color: var(--color-lilac);
+}
+
+.skill-card:nth-child(4) h3 {
+  background-color: var(--color-pink);
+}
+
+.skill-list li {
+  padding: 0.25rem 0;
+}
+
+/* Decorative arrow in front of each skill (hidden from screen readers) */
+.skill-list li::before {
+  content: "\25B8";
+  content: "\25B8" / "";
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+/* Project card */
+.project-card {
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--color-ink);
+}
+
+.project-card img {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: var(--border);
+}
+
+/* Placeholder shown when a project has no screenshot */
+.project-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-on-accent);
+  background-color: var(--color-blue);
+  border-bottom: var(--border);
+}
+
+.project-thumb-backend {
+  background-color: var(--color-green);
+}
+
+.project-thumb-fullstack {
+  background-color: var(--color-pink);
+}
+
+.project-body {
+  padding: var(--space-md);
+}
+
+/* Category badge on each project card */
+.project-category {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  padding: 0.05rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-on-accent);
+  background-color: var(--color-blue);
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+.project-category-backend {
+  background-color: var(--color-green);
+}
+
+.project-category-fullstack {
+  background-color: var(--color-pink);
+}
+
+/* Small arrow that marks external links */
+.project-links a::after {
+  content: " \2197";
+  content: " \2197" / "";
+}
+
+/* Tags */
+.tag-list li {
+  padding: 0.125rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+/* About photo */
+.about-photo {
+  transform: rotate(-2deg);
+}
+
+.about-photo img {
+  background-color: var(--color-yellow);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* About stats (the label comes first in the HTML, the number shows first) */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-sm);
+  text-align: center;
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat:nth-child(1) {
+  background-color: var(--color-yellow);
+}
+
+.stat:nth-child(2) {
+  background-color: var(--color-green);
+}
+
+.stat:nth-child(3) {
+  background-color: var(--color-pink);
+}
+
+.stat dd {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* Timeline (experience) */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-left: 0.5rem;
+  padding-left: var(--space-md);
+  border-left: 4px solid var(--color-ink);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+/* Round marker that sits on the vertical line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: calc(-1 * (var(--space-md) + 2px + 0.625rem));
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-yellow);
+  border: var(--border);
+  border-radius: 50%;
+}
+
+.timeline-company {
+  font-weight: 700;
+}
+
+.timeline-date {
+  margin: 0.25rem 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.subsection-title {
+  margin: var(--space-xl) 0 var(--space-md);
+  font-size: 1.5rem;
+}
+
+/* Certifications */
+.cert-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.cert-name {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  font-weight: 600;
+}
+
+.cert-date {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* Contact */
+.contact-info {
+  font-style: normal;
+}
+
+/* Form */
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Project category tabs (only visible when JavaScript is available)
+   -------------------------------------------------------------------------- */
+.project-tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.js .project-tabs {
+  display: flex;
+}
+
+.project-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.project-tab:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.project-tab[aria-selected="true"] {
+  color: var(--color-on-accent);
+  background-color: var(--color-yellow);
+}
+
+/* Number of projects in the category */
+.tab-count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--color-bg);
+  background-color: var(--color-ink);
+  border-radius: 999px;
+}
+
+.project-status {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Pagination
+   -------------------------------------------------------------------------- */
+.pagination {
+  margin-top: var(--space-sm);
+}
+
+/* display: flex below would otherwise override the hidden attribute */
+.pagination[hidden] {
+  display: none;
+}
+
+.pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.pagination-gap {
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.page-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.page-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.page-btn[aria-current="page"] {
+  color: var(--color-on-accent);
+  background-color: var(--color-yellow);
+}
+
+/* Disabled buttons stay focusable, so keyboard focus is never lost */
+.page-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   7. Sections (spacing, colors, backgrounds)
+   ========================================================================== */
+.section {
+  padding: var(--space-xl) var(--space-md);
+  border-bottom: var(--border);
+}
+
+/* Each section gets its own flat color for a bold, playful rhythm */
+.hero {
+  background-color: var(--section-hero);
+  /* Subtle dotted pattern */
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.about {
+  background-color: var(--section-about);
+}
+
+.experience {
+  background-color: var(--section-experience);
+}
+
+.skills {
+  background-color: var(--section-skills);
+}
+
+.projects {
+  background-color: var(--section-projects);
+}
+
+.contact {
+  background-color: var(--section-contact);
+}
+
+/* Intro text uses full-strength ink on colored backgrounds for contrast */
+.experience .section-intro,
+.skills .section-intro,
+.contact .section-intro {
+  color: var(--color-ink);
+}
+
+/* Hero content */
+.sticker {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-on-accent);
+  background-color: var(--color-pink);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-3deg);
+}
+
+/* Highlighter-style underline behind the name */
+.marker {
+  padding-inline: 0.1em;
+  background-image: linear-gradient(transparent 55%, var(--marker-color) 55%);
+}
+
+.hero-subtitle {
+  margin: var(--space-sm) 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.hero-description {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Code card */
+.code-card {
+  overflow: hidden;
+  color: var(--color-code-text);
+  background-color: var(--color-code-bg);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--color-pink);
+}
+
+.code-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid #333333;
+}
+
+.code-bar span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--color-pink);
+}
+
+.code-bar span:nth-child(2) {
+  background-color: var(--color-yellow);
+}
+
+.code-bar span:nth-child(3) {
+  background-color: var(--color-green);
+}
+
+.code-card pre {
+  padding: var(--space-sm);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.code-card pre:focus-visible {
+  outline-color: var(--color-yellow);
+  outline-offset: -3px;
+}
+
+.code-card .k {
+  color: var(--color-pink);
+}
+
+.code-card .p {
+  color: var(--color-blue);
+}
+
+.code-card .s {
+  color: var(--color-green);
+}
+
+/* Header and footer */
+.site-header {
+  background-color: var(--color-bg);
+  border-bottom: var(--border);
+}
+
+.logo {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--color-pink);
+  -webkit-text-stroke: 1px var(--color-ink);
+}
+
+.logo:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-yellow);
+}
+
+.site-footer {
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--color-code-text);
+  background-color: var(--color-code-bg);
+}
+
+/* ==========================================================================
+   8. Layout (Flexbox and Grid), mobile-first
+   ========================================================================== */
+
+/* Center section content and limit its width */
+.section > * {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header and navigation (Flexbox)
+   On phones the visual order is: logo, theme toggle, menu button, then the
+   navigation on its own row. The DOM order stays logical for keyboard users.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  /* Keep header content aligned with the centered sections below */
+  padding: var(--space-sm)
+    max(var(--space-md), calc((100% - var(--container)) / 2));
+}
+
+/* Pushes everything else to the right edge */
+.logo {
+  order: 1;
+  margin-right: auto;
+}
+
+.theme-toggle {
+  order: 2;
+}
+
 .nav-toggle {
+  order: 3;
+}
+
+.main-nav {
+  order: 4;
+  flex-basis: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.65rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.nav-list a:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-yellow);
+  border-color: var(--color-ink);
+}
+
+/* Active link (set by JavaScript through aria-current) */
+.nav-list a[aria-current="true"] {
+  color: var(--color-bg);
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Header buttons (menu and theme toggle)
+   Both only exist when JavaScript is running.
+   -------------------------------------------------------------------------- */
+.nav-toggle,
+.theme-toggle {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
-  color: var(--color-text);
-  background: none;
-  border: 1px solid var(--color-border);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-on-accent);
+  background-color: var(--color-yellow);
+  border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
 }
 
-.js .nav-toggle {
+.js .nav-toggle,
+.js .theme-toggle {
   display: inline-flex;
+}
+
+.theme-toggle:hover,
+.nav-toggle:hover {
+  background-color: var(--color-pink);
+}
+
+/* Show the moon in light mode and the sun in dark mode */
+.theme-toggle-icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-icon-sun {
+  display: inline;
 }
 
 /* Hamburger icon drawn with one element and two pseudo-elements */
@@ -627,7 +1011,7 @@ html {
 .nav-toggle-icon::after {
   display: block;
   width: 1.5rem;
-  height: 2px;
+  height: 3px;
   background-color: currentColor;
   transition:
     transform var(--transition),
@@ -668,60 +1052,242 @@ html {
   transform: rotate(-45deg);
 }
 
-/* Active link highlight (set by JavaScript through aria-current) */
-.nav-list a[aria-current="true"] {
-  color: var(--color-primary);
-  font-weight: 700;
+/* Collapse the menu on phones only when JavaScript is running */
+.js .main-nav {
+  display: none;
 }
 
-/* The header is a single row now, so anchors need less offset */
-html {
-  scroll-padding-top: 5rem;
+.js .main-nav.is-open {
+  display: block;
+  padding-bottom: var(--space-xs);
+}
+
+.js .nav-list {
+  flex-direction: column;
+}
+
+.js .nav-list a {
+  display: block;
+  border-radius: var(--radius);
 }
 
 /* --------------------------------------------------------------------------
-   Small screens only: collapsible menu
+   Hero (Flexbox)
    -------------------------------------------------------------------------- */
-@media (max-width: 47.99em) {
-  /* Logo on the left, menu button on the right */
-  .site-header {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 60vh;
+}
 
-  /* Navigation takes a full row below the logo and button */
-  .main-nav {
-    flex-basis: 100%;
-  }
+.hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+}
 
-  /* Collapse the menu only when JavaScript is running */
-  .js .main-nav {
-    display: none;
-  }
+.hero-text {
+  flex: 1 1 22rem;
+}
 
-  .js .main-nav.is-open {
-    display: block;
-  }
-
-  .nav-list {
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 0;
-  }
-
-  .nav-list a {
-    display: block;
-    padding: 0.75rem 0.25rem;
-    border-top: 1px solid var(--color-border);
-  }
+.code-card {
+  flex: 1 1 18rem;
+  /* Lets the code block scroll instead of stretching the page */
+  min-width: 0;
 }
 
 /* --------------------------------------------------------------------------
-   Tablet and up: the full menu is always visible
+   About (Flexbox, photo + text)
+   -------------------------------------------------------------------------- */
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* Photo keeps a comfortable size, text takes the remaining space */
+.about-photo {
+  flex: 0 1 12rem;
+}
+
+.about-text {
+  flex: 1 1 20rem;
+}
+
+/* --------------------------------------------------------------------------
+   Certifications (Grid)
+   -------------------------------------------------------------------------- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Skills (Grid)
+   -------------------------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  /* As many columns as fit, each at least 15rem wide */
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Projects (Grid + Flexbox inside cards)
+   -------------------------------------------------------------------------- */
+.projects-grid {
+  display: grid;
+  /* auto-fill keeps cards the same width even when a page has only one */
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--space-md);
+}
+
+/* Each list item stretches so all cards in a row have equal height */
+.projects-grid > li {
+  display: flex;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-card img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.project-links a {
+  padding: 0.5rem 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0;
+}
+
+/* --------------------------------------------------------------------------
+   Contact (Flexbox, info + form)
+   -------------------------------------------------------------------------- */
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.contact-info {
+  flex: 1 1 16rem;
+  align-self: flex-start;
+}
+
+.contact-info p + p {
+  margin-top: var(--space-xs);
+}
+
+/* Prevent long emails and URLs from causing horizontal scrolling */
+.contact-info a {
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 2 1 20rem;
+}
+
+/* Full-width submit button is easier to tap on phones */
+.contact-form .btn {
+  align-self: stretch;
+}
+
+/* ==========================================================================
+   9. Larger screens
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tablet and up (48em = 768px)
    -------------------------------------------------------------------------- */
 @media (min-width: 48em) {
+  :root {
+    --space-lg: 3rem;
+    --space-xl: 5rem;
+  }
+
+  /* Header: logo on the left, then navigation and the theme toggle on the right */
+  .main-nav {
+    order: 2;
+    flex-basis: auto;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
+  /* The full menu is always visible, so the menu button is not needed */
+  .js .main-nav {
+    display: block;
+  }
+
   .js .nav-toggle {
     display: none;
+  }
+
+  .js .nav-list {
+    flex-direction: row;
+  }
+
+  .js .nav-list a {
+    display: inline-block;
+    border-radius: 999px;
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+
+  .about-content {
+    justify-content: flex-start;
+  }
+
+  .about-photo {
+    flex-basis: 16rem;
+  }
+
+  /* Submit button goes back to its natural width */
+  .contact-form .btn {
+    align-self: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop and up (64em = 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 64em) {
+  .about-photo {
+    flex-basis: 18rem;
   }
 }
