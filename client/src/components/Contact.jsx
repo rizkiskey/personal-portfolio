@@ -16,7 +16,11 @@ function Contact() {
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
+    message: "",
+  });
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -27,20 +31,48 @@ function Contact() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const subject = encodeURIComponent(
-      `Portfolio Contact from ${formData.name}`,
-    );
+    setIsSubmitting(true);
+    setFeedback({ type: "", message: "" });
 
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
-    );
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/contact`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        },
+      );
 
-    window.location.href = `mailto:rizkiskey@gmail.com?subject=${subject}&body=${body}`;
+      const result = await response.json();
 
-    setSubmitted(true);
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to send message.");
+      }
+
+      setFeedback({
+        type: "success",
+        message: "Your message has been sent successfully!",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        message: error.message || "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const socialLinks = [
@@ -219,16 +251,25 @@ function Contact() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3.5 text-sm font-bold text-black transition hover:opacity-80"
+                disabled={isSubmitting}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3.5 text-sm font-bold text-black transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
                 <Send size={16} />
               </button>
 
-              {submitted && (
-                <p className="flex items-center gap-2 text-sm text-[var(--accent)]">
-                  <CheckCircle2 size={16} />
-                  Your email application should open shortly.
+              {feedback.message && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`flex items-center gap-2 text-sm ${
+                    feedback.type === "success"
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }`}
+                >
+                  {feedback.type === "success" && <CheckCircle2 size={16} />}
+                  {feedback.message}
                 </p>
               )}
             </form>

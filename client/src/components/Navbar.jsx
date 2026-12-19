@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, Download } from "lucide-react";
 
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 
 const navigationLinks = [
   { label: "About", href: "#about" },
